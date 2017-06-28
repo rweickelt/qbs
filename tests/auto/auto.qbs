@@ -14,6 +14,7 @@ Project {
         "blackbox/blackbox-tutorial.qbs",
         "blackbox/blackbox-windows.qbs",
         "blackbox/blackbox.qbs",
+        "blackbox/blackbox-xcodegen.qbs",
         "buildgraph/buildgraph.qbs",
         "cmdlineparser/cmdlineparser.qbs",
         "language/language.qbs",

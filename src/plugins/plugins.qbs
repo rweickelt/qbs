@@ -7,6 +7,7 @@ Project {
         "generator/visualstudio/visualstudio.qbs",
         "generator/iarew/iarew.qbs",
         "generator/keiluv/keiluv.qbs",
+        "generator/xcode/xcode.qbs",
         "scanner/cpp/cpp.qbs",
         "scanner/qt-moc/qt-moc.qbs",
         "scanner/qt/qt.qbs"

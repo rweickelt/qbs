@@ -80,6 +80,24 @@ QString GeneratableProductData::buildDirectory() const
                       "internal bug; this should not happen."));
 }
 
+bool GeneratableProductData::isMultiplexed() const
+{
+    return uniqueValue<bool>(
+        &ProductData::isMultiplexed,
+        QLatin1String(
+            "GeneratableProductData::isMultiplexed: internal bug; "
+            "this should not happen"));
+}
+
+QString GeneratableProductData::multiplexConfigurationId() const
+{
+    return uniqueValue<QString>(
+        &ProductData::multiplexConfigurationId,
+        QLatin1String(
+            "GeneratableProductData::multiplexConfigurationId: internal bug; "
+            "this should not happen"));
+}
+
 QString GeneratableProjectData::name() const
 {
     return uniqueValue<QString>(&ProjectData::name,

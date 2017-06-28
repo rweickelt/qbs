@@ -2008,16 +2008,19 @@
 
     Generators are a \QBS sub-tool and set of APIs that enable arbitrary
     processing to be performed on the build graph. Currently, they are used to
-    integrate \QBS with popular IDEs, such as Microsoft Visual Studio, and to
-    generate Clang compilation databases.
+    integrate \QBS with popular IDEs, such as Microsoft Visual Studio and Xcode,
+    and to generate Clang compilation databases.
 
     \section1 Generating Microsoft Visual Studio Projects
 
     To generate a project for another build system, such as Microsoft Visual
-    Studio, use the \l{generate}{qbs generate} command and specify a generator
-    using the \l{generate-generator}{-g} option. For example:
+    Studio or Apple Xcode, use the \l{generate}{qbs generate} command and
+    specify a generator using the \l{generate-generator}{-g} option. For example:
 
     \code
+    # For Xcode
+    qbs generate -g xcode
+
     # For Visual Studio
     qbs generate -g visualstudio2015
     \endcode
@@ -2153,8 +2156,9 @@
     complex to produce an equivalent project file for another build system.
 
     This list of limitations aims to be as small as possible, but one of the most notable (at least
-    for the Microsoft Visual Studio generator) is that certain properties must contain the same
-    value across all build configurations. For example, the following is not allowed:
+    for the Microsoft Visual Studio and Apple Xcode generators) is that certain properties must
+    contain the same value across all build configurations.
+    For example, the following is not allowed:
 
     \code
     Product {

@@ -108,6 +108,8 @@ struct QBS_EXPORT GeneratableProductData : public IMultiplexableContainer<Produc
     QStringList dependencies() const;
     QStringList type() const;
     QString buildDirectory() const;
+    bool isMultiplexed() const;
+    QString multiplexConfigurationId() const;
 };
 
 struct QBS_EXPORT GeneratableProjectData : public IMultiplexableContainer<ProjectData> {

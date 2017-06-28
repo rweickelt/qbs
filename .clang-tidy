@@ -53,6 +53,7 @@ Checks: >
     -performance-no-int-to-ptr,
     -performance-enum-size,
     -performance-avoid-endl,
+    -performance-inefficient-string-concatenation,
     readability-avoid-const-params-in-decls,
     readability-container-size-empty,
     readability-delete-null-pointer,
