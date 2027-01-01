@@ -43,8 +43,6 @@
 
 namespace qbs {
 
-using Internal::startsWith;
-
 using ComparisonType = PcPackage::RequiredVersion::ComparisonType;
 
 std::string_view PcPackage::Flag::typeToString(Type t)
@@ -137,7 +135,7 @@ bool PcPackage::shouldRewriteSysroot(std::string_view sysroot, std::string_view 
     if (sysroot == "/")
         return false;
 
-    if (startsWith(value, sysroot))
+    if (value.starts_with(sysroot))
         return false;
 
     return true;
@@ -179,11 +177,9 @@ PcPackage PcPackage::removeSystemLibraryPaths(
     if (libraryPaths.empty())
         return package;
 
-    const auto doRemove = [&libraryPaths](std::vector<Flag> flags)
-    {
-        const auto predicate = [&libraryPaths](const Flag &flag)
-        {
-            return flag.type == Flag::Type::LibraryPath && libraryPaths.count(flag.value);
+    const auto doRemove = [&libraryPaths](std::vector<Flag> flags) {
+        const auto predicate = [&libraryPaths](const Flag &flag) {
+            return flag.type == Flag::Type::LibraryPath && libraryPaths.contains(flag.value);
         };
         flags.erase(std::remove_if(flags.begin(), flags.end(), predicate), flags.end());
         return flags;

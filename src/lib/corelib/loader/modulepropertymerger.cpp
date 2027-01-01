@@ -117,9 +117,8 @@ void ModulePropertyMerger::doFinalMerge()
     // that module item, all the way up to the Product item.
     std::unordered_set<const Item *> visitedItems;
     const auto collectDependentItems =
-        [&itemsToInvalidate, &visitedItems](const Item *item, const auto &collect) -> bool
-    {
-        const bool alreadyInSet = itemsToInvalidate.count(item);
+        [&itemsToInvalidate, &visitedItems](const Item *item, const auto &collect) -> bool {
+        const bool alreadyInSet = itemsToInvalidate.contains(item);
         if (!visitedItems.insert(item).second) // item handled already
             return alreadyInSet;
         bool addItem = false;

@@ -48,14 +48,13 @@
 namespace qbs {
 class ErrorInfo;
 
-enum LoggerLevel
-{
-    LoggerMinLevel,
+enum LoggerLevel {
+    LoggerMinLevel = 0,
     LoggerError = LoggerMinLevel,
-    LoggerWarning,
-    LoggerInfo,
-    LoggerDebug,
-    LoggerTrace,
+    LoggerWarning = 1,
+    LoggerInfo = 2,
+    LoggerDebug = 3,
+    LoggerTrace = 4,
     LoggerMaxLevel = LoggerTrace
 };
 
